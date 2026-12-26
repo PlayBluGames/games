@@ -154,8 +154,8 @@ const show = (f, next) => { shown = Math.max(shown, Math.min(1, f)); cap = Math.
 const creep = setInterval(() => { if (shown < cap) { shown += (cap - shown) * .035; paint(); } }, 120);
 // stop the host app or browser from turning a swipe into scroll, zoom or back
 for (const t of ['touchmove', 'gesturestart', 'dblclick', 'contextmenu']) document.addEventListener(t, e => { if (!e.target.closest || !e.target.closest('#post')) e.preventDefault(); }, { passive: false });
-const cfg = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":6695084,"index.wasm":15571081},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
-const PARTS = [3, 7], WASM = 15571081, BUILD = '1a9f8813';      // how many files the boot pack and the extras come in, the size of the engine, and which build this is (so a phone never mixes old and new files after an update): filled in by build.sh
+const cfg = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":6640632,"index.wasm":15571081},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const PARTS = [3, 7], WASM = 15571081, BUILD = 'b69560a4';      // how many files the boot pack and the extras come in, the size of the engine, and which build this is (so a phone never mixes old and new files after an update): filled in by build.sh
 let packs = 0, wasm = 0; const step = () => show(.06 + .46 * packs / need + .40 * wasm, .10 + .46 * Math.min(1, (packs + 1) / need) + .40 * wasm);
 cfg.onProgress = a => { wasm = Math.min(1, a / WASM); step(); };
 const script = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = () => { s.remove(); ok(); }; s.onerror = () => { s.remove(); no(new Error('could not load ' + src)); }; document.body.append(s); });
